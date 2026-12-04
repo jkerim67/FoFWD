@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Project
-Cilasi Fund: a web application for a small friend group (6 members) that runs a shared savings fund with monthly contributions. It gives every member transparent insight into the fund, while the admin (fund coordinator) manages contributions, payouts and loans.
+Chillasi Fund: a web application for a small friend group (6 members) that runs a shared savings fund with monthly contributions. It gives every member transparent insight into the fund, while the admin (fund coordinator) manages contributions, payouts and loans.
 
 Roles: admin, member (a moderator role with limited admin rights may be added later).
 Entities: users, contributions, payout_proposals, votes, payouts (a payout can be a loan with a returned status).
