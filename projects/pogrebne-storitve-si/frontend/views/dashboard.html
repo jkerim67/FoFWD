@@ -1,0 +1,39 @@
+<section class="spa-view" data-view="dashboard">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div><p class="eyebrow mb-1">Overview</p><h1 data-i18n="dashboard">Dashboard</h1></div>
+    <button id="logout" class="btn btn-outline-dark" data-i18n="logout">Logout</button>
+  </div>
+  <div id="role-info" class="alert alert-light border mb-4"></div>
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card content-card p-4">
+        <h2 data-i18n="services">Services</h2>
+        <div id="services"></div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card content-card p-4">
+        <h2 data-i18n="map">Location search</h2>
+        <div class="input-group mb-3">
+          <input id="map-q" class="form-control" value="Ljubljana" aria-label="Location query">
+          <button id="map-search" class="btn btn-primary" data-i18n="search">Search</button>
+        </div>
+        <div id="map-results"></div>
+      </div>
+    </div>
+  </div>
+  <div id="admin-management" class="card content-card p-4 mt-4 d-none">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h2 class="mb-0">Entity management</h2>
+      <select id="entity-select" class="form-select w-auto">
+        <option value="users">Users</option>
+        <option value="services">Services</option>
+        <option value="locations">Locations</option>
+        <option value="orders">Orders</option>
+        <option value="price_lists">Price lists</option>
+      </select>
+    </div>
+    <button id="entity-create" class="btn btn-dark mb-3">Create record</button>
+    <div id="entity-table" class="table-responsive"></div>
+  </div>
+</section>

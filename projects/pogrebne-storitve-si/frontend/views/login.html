@@ -1,0 +1,19 @@
+<section class="spa-view" data-view="login">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+      <div class="card p-4 p-md-5">
+        <p class="eyebrow">Account access</p>
+        <h1 data-i18n="login">Login</h1>
+        <form id="login-form">
+          <label class="form-label" for="login-email">Email</label>
+          <input id="login-email" class="form-control mb-3" name="email" type="email" required>
+          <label class="form-label" for="login-password">Password</label>
+          <input id="login-password" class="form-control mb-3" name="password" type="password" required>
+          <button class="btn btn-dark w-100" type="submit" data-i18n="login">Login</button>
+        </form>
+        <button id="show-register" class="btn btn-link mt-2">Create account</button>
+        <div id="login-error" class="text-danger mt-2" role="alert"></div>
+      </div>
+    </div>
+  </div>
+</section>
