@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: Funeral Services Slovenia API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/auth/login:
+    post:
+      summary: Authenticate a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200': { description: JWT token and user role }
+        '401': { description: Invalid credentials }
+  /api/auth/register:
+    post:
+      summary: Register a regular user
+      responses:
+        '201': { description: User created }
+        '400': { description: Invalid input }
+        '409': { description: Email already registered }
+  /api/services:
+    get:
+      summary: List services
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Service list } }
+    post:
+      summary: Create a service (admin)
+      security: [{ bearerAuth: [] }]
+      responses: { '201': { description: Service created } }
+  /api/locations:
+    get:
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Location list } }
+  /api/orders:
+    get:
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Order list } }
+  /api/price_lists:
+    get:
+      security: [{ bearerAuth: [] }]
+      responses: { '200': { description: Price list } }
+  /api/external/locations:
+    get:
+      summary: Search locations through Nominatim
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        '200': { description: Search results }
+        '502': { description: External service unavailable }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

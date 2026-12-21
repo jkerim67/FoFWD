@@ -1,0 +1,21 @@
+<section class="spa-view" data-view="register">
+  <div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+      <div class="card p-4 p-md-5">
+        <p class="eyebrow">New account</p>
+        <h1>Create account</h1>
+        <form id="register-form">
+          <label class="form-label" for="register-name">Name</label>
+          <input id="register-name" class="form-control mb-3" name="name" required>
+          <label class="form-label" for="register-email">Email</label>
+          <input id="register-email" class="form-control mb-3" name="email" type="email" required>
+          <label class="form-label" for="register-password">Password</label>
+          <input id="register-password" class="form-control mb-3" name="password" type="password" minlength="8" required>
+          <button class="btn btn-dark w-100" type="submit">Create account</button>
+        </form>
+        <button id="show-login" class="btn btn-link mt-2">Back to login</button>
+        <div id="register-error" class="text-danger mt-2" role="alert"></div>
+      </div>
+    </div>
+  </div>
+</section>
